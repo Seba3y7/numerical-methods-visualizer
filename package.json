@@ -1,0 +1,9 @@
+{
+  "name": "numerical-methods-visualizer",
+  "version": "1.0.0",
+  "description": "Bisection, Newton-Raphson and secant solver in the browser, with plots",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
