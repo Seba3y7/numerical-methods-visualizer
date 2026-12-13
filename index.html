@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical methods visualizer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Numerical methods visualizer</h1>
+  <p class="intro">
+    Solves f(x) = 0 with bisection, Newton-Raphson or the secant method, then shows the
+    iterations, the guesses on the curve, and the error going down.
+  </p>
+
+  <form id="solver-form" class="panel form">
+    <div class="field wide">
+      <label for="function">f(x) =</label>
+      <input id="function" type="text" value="x^3 - x - 2" spellcheck="false" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="method">Method</label>
+      <select id="method">
+        <option value="bisection">Bisection</option>
+        <option value="newton">Newton-Raphson</option>
+        <option value="secant">Secant</option>
+      </select>
+    </div>
+
+    <div class="field" data-for="bisection">
+      <label for="a">a</label>
+      <input id="a" type="number" step="any" value="1">
+    </div>
+    <div class="field" data-for="bisection">
+      <label for="b">b</label>
+      <input id="b" type="number" step="any" value="2">
+    </div>
+
+    <div class="field" data-for="newton">
+      <label for="x0-newton">x0</label>
+      <input id="x0-newton" type="number" step="any" value="1.5">
+    </div>
+
+    <div class="field" data-for="secant">
+      <label for="x0-secant">x0</label>
+      <input id="x0-secant" type="number" step="any" value="1">
+    </div>
+    <div class="field" data-for="secant">
+      <label for="x1-secant">x1</label>
+      <input id="x1-secant" type="number" step="any" value="2">
+    </div>
+
+    <div class="field">
+      <label for="tolerance">Tolerance</label>
+      <input id="tolerance" type="number" step="any" value="1e-8">
+    </div>
+    <div class="field">
+      <label for="max-iterations">Max iterations</label>
+      <input id="max-iterations" type="number" step="1" min="1" value="50">
+    </div>
+
+    <button type="submit">Solve</button>
+  </form>
+
+  <p id="status" class="status" role="status"></p>
+
+  <section class="panel">
+    <h2>f(x) and the guesses</h2>
+    <canvas id="function-plot" width="760" height="380"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Error per iteration (log scale)</h2>
+    <canvas id="error-plot" width="760" height="300"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Iterations</h2>
+    <div class="table-wrap">
+      <table id="iterations">
+        <thead>
+          <tr><th>n</th><th>x</th><th>f(x)</th><th>error</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="js/parser.js"></script>
+<script src="js/methods.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
