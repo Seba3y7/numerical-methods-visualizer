@@ -1,44 +1,48 @@
 # numerical methods visualizer
 
-A small web page that solves f(x) = 0 with three methods from my numerical methods course: bisection, Newton-Raphson and the secant method. It shows the iterations in a table, draws the function with the guesses on it, and draws the error on a log scale so you can see how fast each method gets there.
+A web page that solves f(x) = 0 with the three methods from my numerical methods course, shows every iteration in a table, and plots the function with the guesses and the error.
 
-I built it to practise JavaScript, and to see how the three methods actually behave instead of only solving them by hand on paper.
+Live: https://seba3y7.github.io/numerical-methods-visualizer/
 
-Live version: https://seba3y7.github.io/numerical-methods-visualizer/
+![Numerical methods visualizer](screenshot.png)
 
-## How to run it
+## The problem
 
-Open `index.html` in a browser. There is nothing to install and no build step.
+On paper, bisection, Newton-Raphson and the secant method look like three sets of steps that all end at the same root. You cannot see from the homework that one takes twenty iterations and another takes four, or why the error plot of bisection is a straight line. I built this to see the difference instead of reading about it.
 
-Type a formula in the first box, pick a method, press Solve.
+It is for students taking numerical methods, and for anyone who wants to try a method on their own function without writing code.
 
-The formula box understands `+ - * / ^`, brackets, `x`, the constants `pi` and `e`, and the functions `sin cos tan sqrt exp abs ln log` (`log` is base 10). Write `2*x`, not `2x`.
+## How it works
 
-## What each file does
+A small parser written by hand turns the formula you type into a tree and evaluates it, so nothing is passed to `eval()`. Each method returns every iteration it made, and the page draws the table and both charts from that list.
 
-- `index.html` and `css/style.css`: the page and its styling.
-- `js/parser.js`: turns the text you type into a tree and evaluates it. I wrote this by hand instead of using `eval()`, so a formula cannot run code.
-- `js/methods.js`: the three methods. Each one returns every iteration it made, so the page can show the table and the plots.
-- `js/plot.js`: the two charts, drawn with the canvas API.
-- `js/ui.js`: reads the form, calls the method, fills the table and the charts.
+## Features
+
+- Bisection, Newton-Raphson and secant, with the start values each one needs.
+- An iteration table with x, f(x) and the step size.
+- The function plotted with the guesses marked and the root highlighted.
+- The error plotted on a log scale, which is where the difference between the methods shows.
+- A formula box that understands `+ - * / ^`, brackets, `x`, `pi`, `e` and `sin cos tan sqrt exp abs ln log`.
+- Clear messages instead of a wrong answer: no sign change for bisection, a flat derivative, or too many iterations.
+
+## Run it
+
+Open `index.html` in a browser. There is nothing to install and no build step. Type a formula, pick a method, press Solve.
+
+Write `2*x`, not `2x`. `log` is base 10 and `ln` is the natural one.
 
 ## Tests
 
-```
+```bash
 npm test
 ```
 
-or `node --test` in the project folder if you do not want to use npm. The tests check the parser and the three methods against functions whose roots I know.
+19 tests for the parser and for the three methods, checked against functions whose roots I already knew.
 
-## Some notes
+## Tech stack
 
-- Bisection needs a sign change on [a, b]. If f(a) and f(b) have the same sign, the page says so and stops.
-- Newton-Raphson uses a numeric derivative (central difference) instead of asking for f'(x). That means it works on any formula you type, but the slope is an approximation.
-- All three methods stop when the step is smaller than the tolerance or when f(x) is already below it. Bisection stops when the half interval is smaller than the tolerance.
-- If a method runs away or divides by zero, the page says that instead of printing a number that is not a root.
+Plain JavaScript, canvas for the charts, CSS for the page. No libraries, no build step. Tests with `node --test`.
 
-## What I learned
+## What I would improve next
 
-- Writing a parser by hand is not that bad once you split it into tokens and then one function per precedence level.
-- The error plot makes the difference between the methods obvious. Newton drops in a few steps, bisection is a straight line on the log plot, secant is in between. That is what the theory says (quadratic, linear, superlinear) but seeing it is different.
-- Most of the work was in the edge cases, not in the formulas: no sign change, flat derivative, too many iterations.
+Newton-Raphson uses a central difference instead of a real derivative, so the slope is an approximation, and there is no false position or fixed point method to compare against.
